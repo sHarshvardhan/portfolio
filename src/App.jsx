@@ -43,7 +43,7 @@ function Projects() {
   const [open, setOpen] = useState(null);
   return (
     <section id="work" aria-labelledby="work-h">
-      <h2 id="work-h">Selected projects</h2>
+      <h2 id="work-h">Projects</h2>
       {ME.projects.map((p, i) => {
         const isOpen = open === i;
         return (
@@ -122,7 +122,7 @@ function Background() {
 function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-h">
-      <h2 id="contact-h">Let’s build something</h2>
+      <h2 id="contact-h">Let’s build something.</h2>
       <a className="mail" href={`mailto:${ME.email}`}>{ME.email}</a>
       <div className="contact-links">
         {ME.contacts.map((c) => (
