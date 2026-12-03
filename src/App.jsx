@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ME } from "./data.js";
 import { pointer } from "./pointer.js";
 import Liquid from "./Liquid.jsx";
@@ -136,21 +136,59 @@ function Contact() {
   );
 }
 
+const NAV = [["top", "Home"], ["work", "Projects"], ["experience", "Experience"], ["background", "Skills"], ["contact", "Contact"]];
+
+/* Floating pill nav with a sliding highlight; collapses to a menu button on phones */
+function Nav() {
+  const [active, setActive] = useState("top");
+  const [menu, setMenu] = useState(false);
+  const [pill, setPill] = useState({ x: 0, w: 0 });
+  const linkRefs = useRef({});
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = linkRefs.current[active];
+      if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active]);
+
+  return (
+    <nav className="pillnav" data-open={menu} aria-label="Sections">
+      <button className="menu-btn" aria-expanded={menu} aria-controls="navlinks" aria-label="Menu" onClick={() => setMenu(!menu)}>
+        <span /><span />
+      </button>
+      <div className="navlinks" id="navlinks">
+        <span className="indicator" style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} aria-hidden="true" />
+        {NAV.map(([id, label]) => (
+          <a key={id} href={`#${id}`} ref={(el) => (linkRefs.current[id] = el)}
+             className={active === id ? "active" : ""} aria-current={active === id ? "true" : undefined}
+             onClick={() => setMenu(false)}>{label}</a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export default function App() {
   return (
     <>
       <Liquid />
-      <header>
-        <a href="#top">{ME.name}</a>
-        <nav aria-label="Sections">
-          <a href="#work">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#background">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
-      <main id="top">
-        <div className="hero">
+      <Nav />
+      <main>
+        <div className="hero" id="top">
           <FluidName name={ME.name} />
           <p>{ME.intro}</p>
           <p className="role">{ME.role}</p>
