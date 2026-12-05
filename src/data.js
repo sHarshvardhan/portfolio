@@ -23,6 +23,12 @@ export const ME = {
       text: "A comparative study of lattice-based, code-based and multivariate encryption, testing how well each resists quantum attacks. A TensorFlow model evaluates performance, visualises accuracy and tunes hyperparameters. Presented at ICAISI-2025.",
       url: "", cta: "",
     },
+    {
+      name: "LioCinema × Jotstar OTT Merger Analytics", year: "Aug 2026",
+      tags: ["Power BI", "MYSQL","DAX"],
+      text: "Analyzed 228K+ subscribers, 3.6K titles, and 26.7M watch-hours across two OTT platforms from Jan to Nov 2024 using SQL and Power BI. Built an interactive dashboard tracking 16 KPIs, including active rate, paid %, upgrade/downgrade rate, and watch time",
+      url: "", cta: "",
+    },
   ],
   jobs: [
     {
